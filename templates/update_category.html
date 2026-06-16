@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block main %}
+<h1>Редактировать категорию</h1>
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+<p>
+    <label for="id_id">ID:</label>
+    <input type="text" name="id" id="id_id" value="{{ category.id }}" readonly>
+</p>
+<p>
+    <label for="name">Имя:</label>
+    <input type="text" name="name" id="name" value="{{ category.name }}">
+</p>
+<p>
+    <label for="id_image">Изображение категории:</label>
+    <input type="file" name="image" id="id_image">
+</p>
+{% if category.image %}
+<p>
+    <img src="{{ category.image.url }}" alt="{{ category.name }}" style="max-width:200px;">
+</p>
+{% endif %}
+<p>
+    <input type="submit" value="Сохранить">
+</p>
+</form>
+{% endblock main %} 

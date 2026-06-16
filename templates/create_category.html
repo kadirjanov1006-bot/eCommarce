@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block main %}
+    <h1>Создание категории</h1>
+
+        <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <p>
+            <label for="id_id">ID:</label>
+            <input type="text" name="id" id="id_id" value="{{ category.id }}" readonly>
+        </p>
+
+        <p>
+            <label for="id_name">Название:</label>
+            <input type="text" name="name" id="id_name" value="{{ category.name }}">
+        </p>
+        <p>
+            <label for="id_image">Изображение категории:</label>
+            <input type="file" name="image" id="id_image">
+        </p>
+        <p>
+            <input type="submit" value="Создать">
+        </p>
+{% endblock main %}

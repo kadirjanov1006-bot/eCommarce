@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+
+{% block main %}
+<h1>Detail page for product</h1>
+<div class="product_detail">
+    <div class="product-detail_image">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% endif %}
+    </div>
+    <div class="product-detail_info">
+        <h2>ID: {{ product.id }}</h2>
+        <h2>Имя: {{ product.name }}</h2>
+        <p>Описание: {{ product.description }}</p>
+        <p>Категория: {{ product.category }}</p>
+        <p>Цена: {{ product.price }} руб.</p>
+        <p>Цвет: {{ product.color }}</p>
+    </div>
+</div>  
+{% endblock main %}

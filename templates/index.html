@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+
+{% block main %}
+
+    <h1>Продукты</h1>
+
+    <div class="products">
+        {% for product in products %}
+            <div class="product_card">
+                <div class="product_image">
+                    <a class="underline_none" href="{% url 'product_detail' product.id %}">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% endif %}
+                    </a>
+                </div>
+                <div class="product_info">
+                    <h2>Имя: {{ product.name }}</h2>
+                    <p>Описание: {{ product.description }}</p>
+                    <p>Цена: {{ product.price }} руб.</p>
+                    <p>Цвет: {{ product.color }}</p>
+                </div>
+                <a href="{% url 'update_product' product.id %}">Редактировать</a>
+            </div>
+        {% endfor %}
+    </div>
+
+{% endblock main %}
